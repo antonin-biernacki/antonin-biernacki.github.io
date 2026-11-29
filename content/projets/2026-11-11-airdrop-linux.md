@@ -28,3 +28,5 @@ Dans l'autre sens, l'iPhone ne se rend visible qu'après une annonce **Bluetooth
 Ce projet est un travail d'étude personnel, fait pour l'interopérabilité entre mes propres appareils. Il n'est ni affilié à Apple Inc. ni approuvé par Apple.
 
 Le détail des essais, les correctifs et le script sont sur [GitHub](https://github.com/antonin-biernacki/awdl-linux-poc).
+
+La suite de ce projet est [TuxDrop](/projets/tuxdrop-partage-de-fichiers-compatible-airdrop-pour-gnome/), qui permet de faire ces échanges depuis le bureau GNOME, sans passer par le terminal.
