@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.170.0
-      HUGO_PARAMS_EMAIL: ${{ vars.SITE_EMAIL }}
+      HUGO_PARAMS_EMAIL: ${{ secrets.SITE_EMAIL }}
     steps:
       - name: Install Hugo CLI
         run: |
@@ -36,7 +36,7 @@ jobs:
       - name: Check SITE_EMAIL
         run: |
           if [ -z "$HUGO_PARAMS_EMAIL" ]; then
-            echo "::error::La variable SITE_EMAIL du dépôt est vide : les liens e-mail du site seraient absents."
+            echo "::error::Le secret SITE_EMAIL du dépôt est vide : les liens e-mail du site seraient absents."
             exit 1
           fi
 
