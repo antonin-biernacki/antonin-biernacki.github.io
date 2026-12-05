@@ -56,7 +56,7 @@ jobs:
             --no-progress
             --include-fragments
             --index-files index.html
-            --remap "https://antonin-biernacki\.github\.io/(.*) file://${{ github.workspace }}/public/$1"
+            --remap 'https://antonin-biernacki\.github\.io/(.*) file://${{ github.workspace }}/public/$1'
             'public/**/*.html'
 
       - name: Upload artifact
