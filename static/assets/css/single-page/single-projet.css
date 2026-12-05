@@ -67,7 +67,7 @@
 }
 
 .projet_tag--termine {
-    color: #1f7a3d;
+    color: var(--pw-success);
 }
 
 .single_projet_intro_block {
@@ -128,7 +128,7 @@
 .single_projet_github:hover {
     background-color: var(--pw-accent);
     border-color: var(--pw-accent);
-    color: #FFFFFF;
+    color: var(--pw-on-accent);
 }
 
 .single_projet_github:focus:not(:focus-visible) {

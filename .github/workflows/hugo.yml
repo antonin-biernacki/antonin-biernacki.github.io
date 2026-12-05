@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.140.0
+      HUGO_VERSION: 0.170.0
       HUGO_PARAMS_EMAIL: ${{ vars.SITE_EMAIL }}
     steps:
       - name: Install Hugo CLI
@@ -28,16 +28,39 @@ jobs:
           sudo dpkg -i ${{ runner.temp }}/hugo.deb
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
+
+      - name: Check SITE_EMAIL
+        run: |
+          if [ -z "$HUGO_PARAMS_EMAIL" ]; then
+            echo "::error::La variable SITE_EMAIL du dépôt est vide : les liens e-mail du site seraient absents."
+            exit 1
+          fi
 
       - name: Build with Hugo
-        run: hugo --minify
+        run: hugo --minify --panicOnWarning
+
+      # Vérifie les liens internes et les ancres du site construit, sans réseau.
+      # Les liens vers le site sont redirigés vers les fichiers de ./public.
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          lycheeVersion: v0.24.2
+          fail: true
+          jobSummary: true
+          args: >-
+            --offline
+            --no-progress
+            --include-fragments
+            --index-files index.html
+            --remap "https://antonin-biernacki\.github\.io/(.*) file://${{ github.workspace }}/public/$1"
+            'public/**/*.html'
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
@@ -50,4 +73,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

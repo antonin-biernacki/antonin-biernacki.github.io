@@ -31,7 +31,7 @@
 .cv-download:hover {
     background-color: var(--pw-accent);
     border-color: var(--pw-accent);
-    color: #FFFFFF;
+    color: var(--pw-on-accent);
 }
 
 .cv-viewer {

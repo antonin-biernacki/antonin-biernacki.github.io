@@ -62,7 +62,7 @@
 
 .footer-links p {
     font-size: 0.85rem;
-    color: #666;
+    color: var(--pw-muted);
     margin: 0;
 }
 

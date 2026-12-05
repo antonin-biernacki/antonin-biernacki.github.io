@@ -1,0 +1,10 @@
+# Ouvre une pull request quand une action GitHub du workflow a une nouvelle version.
+# La version de Hugo (HUGO_VERSION dans workflows/hugo.yml) reste à mettre à jour à la main.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "CI"

@@ -35,6 +35,7 @@ Il contient trois sections, plus la page du CV :
 - Page CV qui affiche le PDF.
 - Liens externes et PDF ouverts dans un nouvel onglet.
 - Adresse e-mail absente du HTML en clair.
+- Thème sombre appliqué automatiquement quand le navigateur ou le système est réglé en sombre.
 - Flux RSS sur la page d'accueil.
 - Page 404.
 
@@ -44,8 +45,8 @@ Il contient trois sections, plus la page du CV :
 - Rendu personnalisé des liens Markdown (`layouts/_default/_markup/render-link.html`).
 - Adresse e-mail fournie au build par une variable d'environnement, encodée en base64 dans le HTML, puis reconstruite en JavaScript (`static/assets/js/email.js`).
 - Archétypes pour créer un projet ou une actualité avec les bons champs.
-- CSS sans framework, avec les couleurs et la police dans un fichier de variables.
-- Déploiement par GitHub Actions.
+- CSS sans framework, avec les couleurs et la police dans un fichier de variables. La palette sombre y est définie dans un bloc `prefers-color-scheme: dark`.
+- Déploiement par GitHub Actions : le build échoue si un lien interne ou une ancre est cassé. Dependabot propose les mises à jour des actions.
 
 ## Structure du dépôt
 
@@ -67,7 +68,7 @@ hugo.toml                    # configuration du site
 
 ### Prérequis
 
-- Hugo, version extended. Le déploiement utilise la version 0.140.0.
+- Hugo, version extended. Le déploiement utilise la version 0.170.0.
 
 Aperçu en local :
 
@@ -84,7 +85,7 @@ Le site est disponible sur <http://localhost:1313>.
 | Accueil | `content/_index.md` |
 | Pied de page | `layouts/partials/footer.html` |
 | Nom dans la barre | `hugo.toml` |
-| Couleurs et police | `static/assets/css/variables.css` |
+| Couleurs (thèmes clair et sombre) et police | `static/assets/css/variables.css` |
 
 Pour ajouter un projet ou une actualité à partir de l'archétype :
 

@@ -92,7 +92,7 @@
 }
 
 .projet_tag--termine {
-    color: #1f7a3d;
+    color: var(--pw-success);
 }
 
 .projet_resume {
@@ -122,7 +122,7 @@
 .projet_btn:hover {
     background-color: var(--pw-accent);
     border-color: var(--pw-accent);
-    color: #FFFFFF;
+    color: var(--pw-on-accent);
 }
 
 .projet_btn:focus:not(:focus-visible) {

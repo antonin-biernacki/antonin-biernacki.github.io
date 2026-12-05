@@ -21,7 +21,7 @@
 }
 
 .home-card {
-    flex: 0 0 30;
+    flex: 0 0 30%;
     max-width: 30%;
     box-sizing: border-box;
 }
@@ -82,21 +82,21 @@
 
 .home-card_email {
     font-size: 0.85rem;
-    font-family: var(--dv-font);
+    font-family: var(--pw-font);
     font-weight: 600;
-    color: var(--dv-navy);
+    color: var(--pw-primary);
     text-decoration: none;
     word-break: break-word;
     transition: color 0.15s ease;
 }
 
 .home-card_email:hover {
-    color: var(--dv-red);
+    color: var(--pw-accent);
     text-decoration: underline;
 }
 
 .home-card_email:focus-visible {
-    outline: 2px solid var(--dv-red);
+    outline: 2px solid var(--pw-accent);
     outline-offset: 2px;
 }
 
@@ -119,7 +119,7 @@
 .home-card_cv:hover {
     background-color: var(--pw-accent);
     border-color: var(--pw-accent);
-    color: #FFFFFF;
+    color: var(--pw-on-accent);
 }
 
 /* Social / profile links row */

@@ -28,5 +28,27 @@
     --pw-bg: #e9e5e1d9;
     --pw-border: #DDD3C4;
     --pw-muted: #8C8378;
+    --pw-hover: #e2ddd6;        /* fond au survol (menu mobile, accordéons) */
+    --pw-on-primary: #FFFFFF;   /* texte posé sur un fond --pw-primary */
+    --pw-on-accent: #FFFFFF;    /* texte posé sur un fond --pw-accent (boutons au survol) */
+    --pw-success: #1f7a3d;      /* étiquette « Terminé » */
     --pw-font: 'Space Grotesk', sans-serif;
+    color-scheme: light dark;
+}
+
+/* Mode sombre : appliqué automatiquement quand le navigateur (ou le système,
+   que le navigateur suit par défaut) est réglé en thème sombre. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --pw-primary: #E8E3DA;
+        --pw-accent: #E08A3C;
+        --pw-page: #0B0C16;
+        --pw-bg: #131424;
+        --pw-border: #25273F;
+        --pw-muted: #9C99AE;
+        --pw-hover: #1D1F35;
+        --pw-on-primary: #0B0C16;
+        --pw-on-accent: #0B0C16;
+        --pw-success: #5CC27F;
+    }
 }

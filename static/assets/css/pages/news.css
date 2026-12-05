@@ -76,7 +76,7 @@
     flex-wrap: wrap;
     gap: 16px;
     padding-bottom: 8px;
-    border-bottom: 1px solid #9090a8;
+    border-bottom: 1px solid var(--pw-border);
 }
 
 /* Publication date — accent colour */
@@ -125,7 +125,7 @@
 .news_btn:hover {
     background-color: var(--pw-accent);
     border-color: var(--pw-accent);
-    color: #FFFFFF;
+    color: var(--pw-on-accent);
 }
 
 .news_btn:focus:not(:focus-visible) {
