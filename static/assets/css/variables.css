@@ -14,8 +14,8 @@
 /* Palette : light-dark(valeur en thème clair, valeur en thème sombre).
    Le navigateur choisit selon color-scheme :
    - par défaut « light dark » : suit le réglage du système ;
-   - [data-theme="light"] ou [data-theme="dark"] sur <html> : choix forcé par le bouton
-     de la barre de navigation (static/assets/js/theme.js).
+   - [data-theme="light"] ou [data-theme="dark"] sur <html> : choix fait avec le bouton
+     de la barre de navigation (static/assets/js/theme.js), gardé pour les visites suivantes.
    Toutes les couleurs de texte respectent un contraste d'au moins 4,5:1 (WCAG AA)
    sur --pw-page et --pw-bg, dans les deux thèmes. */
 :root {

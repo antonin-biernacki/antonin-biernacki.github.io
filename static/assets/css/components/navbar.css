@@ -127,10 +127,9 @@
   display: none;
 }
 
-/* Une seule icône visible : celle du thème actuel */
-.theme-toggle[data-theme="auto"] .theme-icon--auto,
-.theme-toggle[data-theme="light"] .theme-icon--light,
-.theme-toggle[data-theme="dark"] .theme-icon--dark {
+/* Une seule icône visible : celle du thème vers lequel on va */
+.theme-toggle[data-next="light"] .theme-icon--light,
+.theme-toggle[data-next="dark"] .theme-icon--dark {
   display: block;
 }
 
