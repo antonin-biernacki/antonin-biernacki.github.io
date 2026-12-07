@@ -177,7 +177,7 @@
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--pw-bg);
+    background: light-dark(#e9e5e1, #131424); /* --pw-bg sans transparence */
     border-bottom: 2px solid var(--pw-accent);
     z-index: 99;
     padding: 8px 0;

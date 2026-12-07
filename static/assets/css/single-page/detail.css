@@ -145,7 +145,7 @@
         gap: 16px;
     }
 
-    /* Le bouton GitHub passe sous la photo et le résumé, sur toute la largeur,
+    /* Le bouton GitHub passe sous la photo et le résumé, centré,
        pour que son texte tienne sur une ligne */
     .detail_intro_text {
         display: contents;
@@ -153,6 +153,7 @@
 
     .detail_github {
         grid-column: 1 / -1;
-        justify-self: stretch;
+        justify-self: center;
+        padding: 8px 32px;
     }
 }
