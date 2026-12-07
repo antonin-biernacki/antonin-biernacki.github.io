@@ -101,6 +101,7 @@
 /* Bouton GitHub (même style que .card_btn des cartes) */
 .detail_github {
     align-self: flex-start;
+    text-align: center;
     padding: 6px 14px;
     border: 1px solid var(--pw-primary);
     border-radius: 8px;
@@ -142,5 +143,16 @@
     .detail_intro {
         grid-template-columns: 96px 1fr;
         gap: 16px;
+    }
+
+    /* Le bouton GitHub passe sous la photo et le résumé, sur toute la largeur,
+       pour que son texte tienne sur une ligne */
+    .detail_intro_text {
+        display: contents;
+    }
+
+    .detail_github {
+        grid-column: 1 / -1;
+        justify-self: stretch;
     }
 }
