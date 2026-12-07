@@ -1,0 +1,12 @@
+{{/*
+    Description: Lien de retour vers la liste de la section (projets ou actualités).
+    CSS: static/assets/css/components/base.css
+    Usage: {{ partial "back-link.html" (dict "page" . "position" "haut") }}
+           position : "haut" (au-dessus du titre) ou "bas" (sous le contenu, après un filet).
+*/}}
+{{ $libelles := dict "projets" "Tous les projets" "actualites" "Toutes les actualités" }}
+{{ with .page.Parent }}
+<p class="back-link back-link--{{ $.position }}">
+    <a href="{{ .RelPermalink }}"><span aria-hidden="true">← </span>{{ index $libelles .Section | default .Title }}</a>
+</p>
+{{ end }}

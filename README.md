@@ -33,6 +33,7 @@ Il contient trois sections, plus la page du CV :
 - Bloc "À la une" sur la page d'accueil : 3 projets ou actualités, sous la carte de présentation (après le texte sur mobile).
 - Liste des projets classés par date, avec photo, résumé, statut (en cours ou terminé) et lien vers le dépôt GitHub.
 - Liste des actualités classées par date, avec photo, date affichée et résumé.
+- Lien de retour vers la liste ("Tous les projets" ou "Toutes les actualités") en haut et en bas de chaque page de projet et d'actualité.
 - Page CV qui affiche le PDF.
 - Liens externes et PDF ouverts dans un nouvel onglet.
 - Image liée dans un texte Markdown ouverte en grand sur la page, avec le texte du lien en légende. Fermeture par le bouton, Échap ou un clic à côté.

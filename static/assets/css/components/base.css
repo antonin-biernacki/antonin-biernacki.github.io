@@ -82,6 +82,34 @@ main:focus {
 
 
 /* ---------------------------------------------------------------------------
+   Lien de retour vers la liste (layouts/partials/back-link.html)
+--------------------------------------------------------------------------- */
+
+.back-link a {
+    font-family: var(--pw-font);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--pw-primary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.back-link a:hover {
+    color: var(--pw-accent);
+}
+
+.back-link--haut {
+    margin-bottom: 16px;
+}
+
+.back-link--bas {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--pw-border);
+}
+
+
+/* ---------------------------------------------------------------------------
    Image agrandie (static/assets/js/lightbox.js)
 --------------------------------------------------------------------------- */
 

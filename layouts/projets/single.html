@@ -11,6 +11,8 @@
 
 {{ define "main" }}
 <div id="primary" class="site-main single_projet_container">
+    {{ partial "back-link.html" (dict "page" . "position" "haut") }}
+
     <article class="single_projet_article">
 
         <header class="single_projet_header">
@@ -48,5 +50,7 @@
         </section>
 
     </article>
+
+    {{ partial "back-link.html" (dict "page" . "position" "bas") }}
 </div>
 {{ end }}
