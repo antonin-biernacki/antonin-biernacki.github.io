@@ -6,6 +6,7 @@
                                      /base.css
                                      /footer.css
     JS: static/assets/js/navbar.js
+        static/assets/js/lightbox.js (pages avec un lien vers une image)
     Usage: Utilisé par toutes les pages
 */}}
 
@@ -53,6 +54,9 @@
         {{ partial "footer.html" . }}
         <script src="{{ "assets/js/navbar.js" | relURL }}"></script>
         <script src="{{ "assets/js/email.js" | relURL }}"></script>
+        {{ if .Store.Get "lightbox" }}
+            <script src="{{ "assets/js/lightbox.js" | relURL }}"></script>
+        {{ end }}
     </body>
 
 </html>

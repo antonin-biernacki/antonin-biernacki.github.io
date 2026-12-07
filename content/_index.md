@@ -45,7 +45,7 @@ J'essaie aujourd'hui d'utiliser de plus en plus de logiciels open source. J'ai n
 Concernant l'IA, je trouve que c'est un outil pertinent et très utile, et je n'hésite donc pas à l'utiliser. J'essaie cependant de le faire de façon responsable et réfléchie, en définissant précisément ce que je souhaite et en cherchant à comprendre ce qui est produit, afin de mesurer les limites du résultat qui m'est renvoyé.
 
 Au-delà de mes études, je suis curieux et manuel. J'aime découvrir et apprendre, y compris dans mes loisirs :
-- **Dessin :** je pratique le croquis au crayon graphite (paysages, natures mortes, monuments). Ma plus belle réalisation, à mes yeux, est le croquis de la [cathédrale Notre-Dame de Laon](/assets/images/cathedrale_laon.png).
+- **Dessin :** je pratique le croquis au crayon graphite (paysages, natures mortes, monuments). Ma plus belle réalisation, à mes yeux, est le croquis de la [cathédrale Notre-Dame de Laon](/assets/images/cathedrale_laon.jpg).
 - **Lecture :** j'aime lire, surtout de la philosophie et des romans d'aventure. *L'Île mystérieuse* de Jules Verne, mon auteur favori, en fait partie.
 - **Sport :** je ne me considère pas comme un grand sportif, mais une activité physique régulière est essentielle à mon équilibre. Je cours et je nage deux à trois fois par semaine, et j'ai déjà couru un semi-marathon. Dès que je le peux, je pars en randonnée ou je fais du ski.
 

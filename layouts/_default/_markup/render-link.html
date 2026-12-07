@@ -2,13 +2,20 @@
     Description: Rendu des liens Markdown.
     Les liens externes (http/https) et les PDF s'ouvrent dans un nouvel onglet,
     signalé aux lecteurs d'écran par un texte invisible.
+    Les liens vers une image du site s'ouvrent en grand sur la page
+    (static/assets/js/lightbox.js, chargé par baseof.html seulement si la page en contient).
 */}}
 {{- $u := urls.Parse .Destination -}}
-{{- $newTab := or (in (slice "http" "https") $u.Scheme) (strings.HasSuffix (lower $u.Path) ".pdf") -}}
+{{- $ext := lower (path.Ext $u.Path) -}}
+{{- $image := and (not $u.Scheme) (in (slice ".png" ".jpg" ".jpeg" ".webp" ".gif" ".svg") $ext) -}}
+{{- $newTab := and (not $image) (or (in (slice "http" "https") $u.Scheme) (eq $ext ".pdf")) -}}
+{{- if $image }}{{ .Page.Store.Set "lightbox" true }}{{ end -}}
 <a href="{{ .Destination | safeURL }}"
    {{- with .Title }} title="{{ . }}"{{ end }}
+   {{- if $image }} data-lightbox="{{ .Text | plainify }}"{{ end }}
    {{- if $newTab }} target="_blank" rel="noopener noreferrer"{{ end }}>
    {{- .Text | safeHTML -}}
+   {{- if $image }}<span class="visually-hidden"> (agrandir l'image)</span>{{ end -}}
    {{- if $newTab }}<span class="visually-hidden"> (nouvel onglet)</span>{{ end -}}
 </a>
 {{- /* chomp trailing newline */ -}}
