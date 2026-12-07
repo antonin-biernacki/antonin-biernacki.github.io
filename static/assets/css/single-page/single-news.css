@@ -41,7 +41,17 @@
     padding: 32px;
     background-color: var(--pw-bg);
     border-radius: 12px;
-    margin-bottom: 40px;
+    margin-bottom: 28px;
+}
+
+/* Titre et date sur la même ligne, séparés du reste par un filet */
+.single_news_header_top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--pw-border);
 }
 
 .single_news_title {
@@ -55,29 +65,13 @@
 }
 
 
-/* ---------------------------------------------------------------------------
-   Inline metadata row: date and author
---------------------------------------------------------------------------- */
-
-.single_news_meta_inline {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    font-size: 0.88rem;
-    color: var(--pw-primary);
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--pw-border);
-}
-
-.single_news_meta_inline strong {
+/* Date de l'actualité, à côté du titre (à la place du statut des projets) */
+.single_news_date {
+    font-size: 0.9rem;
+    white-space: nowrap;
     font-weight: 600;
-}
-
-.news_date,
-.news_author {
-    margin: 0;
-    font-weight: 500;
-    opacity: 0.75;
+    color: var(--pw-accent);
+    letter-spacing: 0.02em;
 }
 
 
@@ -87,10 +81,9 @@
 
 .single_news_intro_block {
     display: grid;
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: 140px 1fr;
     gap: 24px;
     align-items: start;
-    margin-top: 12px;
 }
 
 .single_news_picture {
@@ -100,18 +93,20 @@
     line-height: 0;
 }
 
+/* Photo carrée, recadrée automatiquement */
 .single_news_picture img {
     width: 100%;
     height: auto;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
 }
 
 .single_news_abstract_text {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     line-height: 1.65;
     color: var(--pw-primary);
-    opacity: 0.75;
+    opacity: 0.8;
 }
 
 .single_news_intro_block:not(:has(.single_news_picture)) {
@@ -128,7 +123,7 @@
     display: flex;
     flex-direction: column;
     gap: 0;
-    padding-top: 40px;
+    padding-top: 28px;
     border-top: 2px solid var(--pw-primary);
 }
 
@@ -166,9 +161,9 @@
         font-size: 1.75rem;
     }
 
-    /* Stack image above abstract on narrow screens */
+    /* Photo plus petite, toujours à gauche du résumé */
     .single_news_intro_block {
-        grid-template-columns: 1fr;
+        grid-template-columns: 96px 1fr;
         gap: 16px;
     }
 }

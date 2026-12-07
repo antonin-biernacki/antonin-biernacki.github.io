@@ -46,6 +46,25 @@
 
 
 /* ---------------------------------------------------------------------------
+   Photo carrée à gauche (recadrée automatiquement)
+--------------------------------------------------------------------------- */
+
+.news_photo {
+    flex: 0 0 140px;
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Carré gris quand aucune photo n'est renseignée */
+.news_photo--vide {
+    background-color: var(--pw-border);
+}
+
+
+/* ---------------------------------------------------------------------------
    Content block — right of the image
 --------------------------------------------------------------------------- */
 
@@ -68,33 +87,24 @@
     word-break: break-word;
 }
 
-/* Metadata row — date and author on the same line */
-.news_meta_row {
+/* En-tête : titre à gauche, date à droite */
+.news_header {
     display: flex;
     flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--pw-border);
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
 }
 
-/* Publication date — accent colour */
+/* Date de l'actualité, en couleur d'accent */
 .news_date {
+    flex-shrink: 0;
     margin: 0;
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--pw-accent);
     letter-spacing: 0.02em;
-}
-
-/* Author */
-.news_author {
-    margin: 0;
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--pw-primary);
-    opacity: 0.75;
+    white-space: nowrap;
 }
 
 /* Abstract */
@@ -164,4 +174,27 @@
         padding: 20px;
     }
 
+    .news_photo {
+        flex-basis: auto;
+        width: 100%;
+        max-width: 220px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        align-self: center;
+    }
+
+    .news_content {
+        width: 100%;
+    }
+
+    /* La date passe au-dessus du titre, alignée à gauche */
+    .news_header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .news_date {
+        order: -1;
+    }
 }

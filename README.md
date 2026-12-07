@@ -31,7 +31,7 @@ Il contient trois sections, plus la page du CV :
 ## Fonctionnalités
 
 - Liste des projets classés par date, avec photo, résumé, statut (en cours ou terminé) et lien vers le dépôt GitHub.
-- Liste des actualités classées par date.
+- Liste des actualités classées par date, avec photo, date affichée et résumé.
 - Page CV qui affiche le PDF.
 - Liens externes et PDF ouverts dans un nouvel onglet.
 - Adresse e-mail absente du HTML en clair.
