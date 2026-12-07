@@ -36,7 +36,7 @@
                             <p class="single_projet_resume">{{ . }}</p>
                         {{ end }}
                         {{ with .Params.github }}
-                            <a class="single_projet_github" href="{{ . }}" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub</a>
+                            <a class="single_projet_github" href="{{ . }}" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub<span class="visually-hidden"> (nouvel onglet)</span></a>
                         {{ end }}
                     </div>
                 {{ end }}

@@ -12,8 +12,8 @@
                 Supprime ceux dont tu n'as pas besoin.
             */}}
             {{ partial "email-link.html" (dict "text" "Courriel" "class" "") }}
-            <a href="https://github.com/antonin-biernacki" target="_blank" rel="noopener noreferrer">GitHub</a>
-            {{ with site.Params.linkedin }}<a href="{{ . }}" target="_blank" rel="me noopener noreferrer">LinkedIn</a>{{ end }}
+            <a href="https://github.com/antonin-biernacki" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (nouvel onglet)</span></a>
+            {{ with site.Params.linkedin }}<a href="{{ . }}" target="_blank" rel="me noopener noreferrer">LinkedIn<span class="visually-hidden"> (nouvel onglet)</span></a>{{ end }}
         </div>
 
         <div class="footer-links">

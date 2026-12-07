@@ -20,13 +20,13 @@
 
     <div class="nav-menu" id="nav-menu">
       <a href="{{ "/" | relURL }}"
-         class="{{ if eq $url "/" }}active{{ end }}">Accueil</a>
+         class="{{ if eq $url "/" }}active{{ end }}"{{ if eq $url "/" }} aria-current="page"{{ end }}>Accueil</a>
 
       <a href="{{ "/projets/" | relURL }}"
-         class="{{ if strings.Contains $url "/projets/" }}active{{ end }}">Projets</a>
+         class="{{ if strings.Contains $url "/projets/" }}active{{ end }}"{{ if eq $url "/projets/" }} aria-current="page"{{ end }}>Projets</a>
 
       <a href="{{ "/actualites/" | relURL }}"
-         class="{{ if strings.Contains $url "/actualites/" }}active{{ end }}">Actualités</a>
+         class="{{ if strings.Contains $url "/actualites/" }}active{{ end }}"{{ if eq $url "/actualites/" }} aria-current="page"{{ end }}>Actualités</a>
     </div>
   </div>
 </nav>

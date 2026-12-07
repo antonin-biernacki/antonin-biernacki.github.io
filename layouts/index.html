@@ -22,7 +22,7 @@
         {{ end }}
 
         {{ with .Params.name }}
-        <h2 class="home-card_name">{{ . }}</h2>
+        <p class="home-card_name">{{ . }}</p>
         {{ end }}
         {{ with .Params.position }}
         <p class="home-card_position">{{ . }}</p>
@@ -38,10 +38,10 @@
         <div class="home-card_socials">
             {{ partial "email-link.html" (dict "text" "Courriel" "class" "") }}
             {{ with .Params.github }}
-            <a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (nouvel onglet)</span></a>
             {{ end }}
             {{ with .Params.linkedin }}
-            <a href="{{ . }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (nouvel onglet)</span></a>
             {{ end }}
         </div>
     </aside>

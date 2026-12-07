@@ -7,14 +7,14 @@
 {{ $projet := . }}
 <div class="projet_card">
     {{ with $projet.Params.photo }}
-        <img class="projet_photo" src="{{ . | relURL }}" alt="{{ $projet.Title }}">
+        <img class="projet_photo" src="{{ . | relURL }}" alt="">
     {{ else }}
         <div class="projet_photo projet_photo--vide" aria-hidden="true"></div>
     {{ end }}
 
     <div class="projet_content">
         <div class="projet_header">
-            <h3 class="projet_title">{{ $projet.Title }}</h3>
+            <h2 class="projet_title">{{ $projet.Title }}</h2>
             {{ if eq $projet.Params.statut "termine" }}
                 <span class="projet_tag projet_tag--termine">Terminé</span>
             {{ else }}
@@ -26,6 +26,6 @@
             <p class="projet_resume">{{ . }}</p>
         {{ end }}
 
-        <a href="{{ $projet.RelPermalink }}" class="projet_btn">Voir le projet</a>
+        <a href="{{ $projet.RelPermalink }}" class="projet_btn">Voir le projet<span class="visually-hidden"> : {{ $projet.Title }}</span></a>
     </div>
 </div>

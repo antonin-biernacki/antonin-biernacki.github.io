@@ -1,6 +1,7 @@
 {{/*
     Description: Rendu des liens Markdown.
-    Les liens externes (http/https) et les PDF s'ouvrent dans un nouvel onglet.
+    Les liens externes (http/https) et les PDF s'ouvrent dans un nouvel onglet,
+    signalé aux lecteurs d'écran par un texte invisible.
 */}}
 {{- $u := urls.Parse .Destination -}}
 {{- $newTab := or (in (slice "http" "https") $u.Scheme) (strings.HasSuffix (lower $u.Path) ".pdf") -}}
@@ -8,5 +9,6 @@
    {{- with .Title }} title="{{ . }}"{{ end }}
    {{- if $newTab }} target="_blank" rel="noopener noreferrer"{{ end }}>
    {{- .Text | safeHTML -}}
+   {{- if $newTab }}<span class="visually-hidden"> (nouvel onglet)</span>{{ end -}}
 </a>
 {{- /* chomp trailing newline */ -}}

@@ -7,19 +7,19 @@
 {{ $news := . }}
 <div class="news_card">
     {{ with $news.Params.photo }}
-        <img class="news_photo" src="{{ . | relURL }}" alt="{{ $news.Title }}">
+        <img class="news_photo" src="{{ . | relURL }}" alt="">
     {{ else }}
         <div class="news_photo news_photo--vide" aria-hidden="true"></div>
     {{ end }}
 
     <div class="news_content">
         <div class="news_header">
-            <h3 class="news_title">{{ $news.Title }}</h3>
+            <h2 class="news_title">{{ $news.Title }}</h2>
             <time class="news_date" datetime="{{ $news.Date.Format "2006-01-02" }}">{{ $news.Date | time.Format ":date_long" }}</time>
         </div>
         {{ with $news.Params.abstract }}
             <p class="news_abstract">{{ . }}</p>
         {{ end }}
-        <a href="{{ $news.RelPermalink }}" class="news_btn">Lire la suite</a>
+        <a href="{{ $news.RelPermalink }}" class="news_btn">Lire la suite<span class="visually-hidden"> : {{ $news.Title }}</span></a>
     </div>
 </div>

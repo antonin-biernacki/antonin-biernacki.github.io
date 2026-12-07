@@ -14,7 +14,9 @@
     <a class="cv-download" href="{{ $pdf }}" download>Télécharger le PDF</a>
 </div>
 
-<div id="cv-viewer" class="cv-viewer" data-pdf="{{ $pdf }}">
+<p class="visually-hidden">Le CV ci-dessous est affiché sous forme d'images. Pour le lire avec un lecteur d'écran, utilisez le lien « Télécharger le PDF ».</p>
+
+<div id="cv-viewer" class="cv-viewer" data-pdf="{{ $pdf }}" aria-hidden="true">
     <p class="cv-message">Chargement du CV…</p>
 </div>
 

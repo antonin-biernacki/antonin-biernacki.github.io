@@ -37,6 +37,7 @@ Il contient trois sections, plus la page du CV :
 - Liens externes et PDF ouverts dans un nouvel onglet.
 - Adresse e-mail absente du HTML en clair.
 - Thème sombre appliqué automatiquement quand le navigateur ou le système est réglé en sombre.
+- Accessibilité : contraste du texte d'au moins 4,5:1 (WCAG AA) dans les deux thèmes, navigation au clavier avec contour de focus visible et lien "Aller au contenu", menu mobile fermé par Échap, textes pour les lecteurs d'écran, animations coupées quand le système demande de les réduire.
 - Flux RSS sur la page d'accueil.
 - Page 404.
 
@@ -46,7 +47,8 @@ Il contient trois sections, plus la page du CV :
 - Rendu personnalisé des liens Markdown (`layouts/_default/_markup/render-link.html`).
 - Adresse e-mail fournie au build par une variable d'environnement, encodée en base64 dans le HTML, puis reconstruite en JavaScript (`static/assets/js/email.js`).
 - Archétypes pour créer un projet ou une actualité avec les bons champs.
-- CSS sans framework, avec les couleurs et la police dans un fichier de variables. La palette sombre y est définie dans un bloc `prefers-color-scheme: dark`.
+- CSS sans framework, avec les couleurs, les ombres et la police dans un fichier de variables. La palette sombre y est définie dans un bloc `prefers-color-scheme: dark`. Une nouvelle couleur de texte doit garder un contraste d'au moins 4,5:1 avec le fond.
+- Classe `visually-hidden` (`base.css`) pour les textes lus par les lecteurs d'écran mais invisibles à l'écran.
 - Déploiement par GitHub Actions : le build échoue si un lien interne ou une ancre est cassé. Dependabot propose les mises à jour des actions.
 
 ## Structure du dépôt
