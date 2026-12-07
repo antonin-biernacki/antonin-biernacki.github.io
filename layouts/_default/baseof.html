@@ -6,6 +6,7 @@
                                      /base.css
                                      /footer.css
     JS: static/assets/js/navbar.js
+        static/assets/js/theme.js (bouton de thème)
         static/assets/js/lightbox.js (pages avec un lien vers une image)
     Usage: Utilisé par toutes les pages
 */}}
@@ -28,6 +29,16 @@
         <meta name="color-scheme" content="light dark">
         <meta name="theme-color" content="#e9e5e1" media="(prefers-color-scheme: light)">
         <meta name="theme-color" content="#131424" media="(prefers-color-scheme: dark)">
+
+        {{/* Thème choisi avec le bouton (theme.js), appliqué avant l'affichage pour éviter un clignotement. */}}
+        <script>
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch (e) {}
+        </script>
         <title>{{ if .Title }}{{ .Title }} · {{ site.Title }}{{ else }}{{ site.Title }}{{ end }}</title>
 
         {{/* SEO */}}
@@ -90,6 +101,7 @@
         </main>
         {{ partial "footer.html" . }}
         <script src="{{ "assets/js/navbar.js" | relURL }}"></script>
+        <script src="{{ "assets/js/theme.js" | relURL }}"></script>
         <script src="{{ "assets/js/email.js" | relURL }}"></script>
         {{ if .Store.Get "lightbox" }}
             <script src="{{ "assets/js/lightbox.js" | relURL }}"></script>
