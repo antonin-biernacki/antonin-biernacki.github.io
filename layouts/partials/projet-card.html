@@ -1,5 +1,5 @@
 {{/*
-    Description: Carte d'un projet : photo à gauche ; titre, statut, résumé et bouton à droite.
+    Description: Carte d'un projet : photo à gauche ; titre, statut, mois et année, résumé et bouton à droite.
     CSS: static/assets/css/pages/projets.css
     Usage: Inclus dans layouts/projets/list.html
 */}}
@@ -20,6 +20,7 @@
             {{ else }}
                 <span class="projet_tag projet_tag--en-cours">En cours</span>
             {{ end }}
+            <time class="projet_date" datetime="{{ $projet.Date.Format "2006-01" }}">{{ $projet.Date | time.Format "January 2006" }}</time>
         </div>
 
         {{ with $projet.Params.resume }}

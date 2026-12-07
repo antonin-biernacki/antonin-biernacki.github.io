@@ -1,7 +1,7 @@
 ---
 # Titre du projet
 title: "Jeu vidéo Space Invaders"
-# Date utilisée uniquement pour classer les projets (le plus récent en premier), elle n'est pas affichée
+# Date du projet : son mois et son année sont affichés, et elle sert à classer les projets (le plus récent en premier)
 date: "2024-02-06"
 # Statut du projet : "en_cours" ou "termine" (exactement l'une des deux valeurs)
 statut: "termine"

@@ -74,6 +74,16 @@
     word-break: break-word;
 }
 
+/* Mois et année du projet, à droite du titre */
+.projet_date {
+    margin-left: auto;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--pw-accent);
+    white-space: nowrap;
+}
+
 /* Étiquette de statut (aussi utilisée sur la page dédiée) */
 .projet_tag {
     display: inline-block;
@@ -139,6 +149,13 @@
         flex-direction: column;
         gap: 16px;
         padding: 20px;
+    }
+
+    /* La date passe au-dessus du titre, comme pour les actualités */
+    .projet_date {
+        order: -1;
+        flex-basis: 100%;
+        margin-left: 0;
     }
 
     .projet_photo {

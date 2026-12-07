@@ -31,14 +31,14 @@ Il contient trois sections, plus la page du CV :
 ## Fonctionnalités
 
 - Bloc "À la une" sur la page d'accueil : 3 projets ou actualités, sous la carte de présentation (après le texte sur mobile).
-- Liste des projets classés par date, avec photo, résumé, statut (en cours ou terminé) et lien vers le dépôt GitHub.
+- Liste des projets classés par date, avec photo, résumé, mois et année, statut (en cours ou terminé) et lien vers le dépôt GitHub.
 - Liste des actualités classées par date, avec photo, date affichée et résumé.
 - Lien de retour vers la liste ("Tous les projets" ou "Toutes les actualités") en haut et en bas de chaque page de projet et d'actualité.
 - Page CV qui affiche le PDF avec PDF.js, hébergé dans le dépôt sans service externe.
 - Liens externes et PDF ouverts dans un nouvel onglet.
 - Image liée dans un texte Markdown ouverte en grand sur la page, avec le texte du lien en légende. Fermeture par le bouton, Échap ou un clic à côté.
 - Adresse e-mail absente du HTML en clair.
-- Thème sombre appliqué automatiquement quand le navigateur ou le système est réglé en sombre.
+- Thème clair ou sombre : par défaut, le site suit le réglage du navigateur ou du système. Un bouton de la barre de navigation passe en automatique, clair ou sombre, et le choix est gardé pour les visites suivantes.
 - Accessibilité : contraste du texte d'au moins 4,5:1 (WCAG AA) dans les deux thèmes, navigation au clavier avec contour de focus visible et lien "Aller au contenu", menu mobile fermé par Échap, textes pour les lecteurs d'écran, animations coupées quand le système demande de les réduire.
 - Flux RSS sur la page d'accueil.
 - Page 404 avec des liens vers l'accueil et les projets.
@@ -53,7 +53,7 @@ Il contient trois sections, plus la page du CV :
 - Balises Open Graph dans `baseof.html`. Les images SVG, refusées par les réseaux sociaux, sont remplacées par la photo de profil.
 - PDF.js 3.11.174 copié depuis le paquet npm `pdfjs-dist` dans `static/assets/js/vendor/pdfjs/`, avec sa licence Apache 2.0.
 - Référencement : `robots.txt` généré par Hugo avec l'adresse du sitemap, et données structurées schema.org (`Person`) sur l'accueil, sans l'adresse e-mail.
-- CSS sans framework, avec les couleurs, les ombres et la police dans un fichier de variables. La palette sombre y est définie dans un bloc `prefers-color-scheme: dark`. Une nouvelle couleur de texte doit garder un contraste d'au moins 4,5:1 avec le fond.
+- CSS sans framework, avec les couleurs, les ombres et la police dans un fichier de variables. Chaque couleur y est écrite `light-dark(clair, sombre)`, et le navigateur choisit selon `color-scheme`. Le bouton de thème (`static/assets/js/theme.js`) force ce choix par l'attribut `data-theme` de `<html>`, gardé dans `localStorage`. Un court script dans `<head>` l'applique avant l'affichage pour éviter un clignotement. Une nouvelle couleur de texte doit garder un contraste d'au moins 4,5:1 avec le fond.
 - Classe `visually-hidden` (`base.css`) pour les textes lus par les lecteurs d'écran mais invisibles à l'écran.
 - Déploiement par GitHub Actions : le build échoue si un lien interne ou une ancre est cassé. Dependabot propose les mises à jour des actions.
 

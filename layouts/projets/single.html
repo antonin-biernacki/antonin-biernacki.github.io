@@ -23,6 +23,7 @@
                 {{ else }}
                     <span class="projet_tag projet_tag--en-cours">En cours</span>
                 {{ end }}
+                <time class="single_projet_date" datetime="{{ .Date.Format "2006-01" }}">{{ .Date | time.Format "January 2006" }}</time>
             </div>
 
             <div class="single_projet_intro_block">

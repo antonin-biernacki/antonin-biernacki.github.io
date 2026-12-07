@@ -49,6 +49,16 @@
     word-break: break-word;
 }
 
+/* Mois et année du projet, à droite de l'en-tête */
+.single_projet_date {
+    margin-left: auto;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--pw-accent);
+    white-space: nowrap;
+}
+
 /* Étiquette de statut */
 .projet_tag {
     display: inline-block;
