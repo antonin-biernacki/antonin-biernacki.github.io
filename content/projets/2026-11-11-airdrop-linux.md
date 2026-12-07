@@ -11,6 +11,8 @@ photo: "/assets/images/projets/awdl.png"
 resume: "Un PC Linux qui échange des fichiers en AirDrop avec un iPhone et un iPad, dans les deux sens."
 # Lien vers le dépôt GitHub du projet (vide = pas de bouton)
 github: "https://github.com/antonin-biernacki/awdl-linux-poc"
+# Mise en avant dans le bloc « À la une » de l'accueil : 0 = non ; 1, 2, 3 = oui, 1 en premier (à égalité, le plus récent d'abord)
+pin: 0
 ---
 
 ## Description

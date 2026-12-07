@@ -11,6 +11,8 @@ photo: ""
 resume: "Résumé"
 # Lien vers le dépôt GitHub du projet (vide = pas de bouton)
 github: ""
+# Mise en avant dans le bloc « À la une » de l'accueil : 0 = non ; 1, 2, 3 = oui, 1 en premier (à égalité, le plus récent d'abord)
+pin: 0
 ---
 
 <!--

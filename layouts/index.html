@@ -1,7 +1,9 @@
 {{/*
     Description: Layout de la page d'accueil.
     Page d'accueil en deux colonnes :
-    gauche (1/3) = carte de présentation avec photo et liens, droite (2/3) = présentation (Markdown).
+    gauche (1/3) = carte de présentation avec photo et liens, puis bloc « À la une » ;
+    droite (2/3) = présentation (Markdown).
+    Sur mobile : carte, présentation, puis bloc « À la une ».
     CSS: static/assets/css/pages/home.css
     Usage: Utilisé par content/_index.md
 */}}
@@ -47,5 +49,7 @@
     <div class="home-main prose">
         {{ .Content }}
     </div>
+
+    {{ partial "featured.html" . }}
 </div>
 {{ end }}

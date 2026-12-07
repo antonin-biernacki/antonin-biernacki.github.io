@@ -30,6 +30,7 @@ Il contient trois sections, plus la page du CV :
 
 ## Fonctionnalités
 
+- Bloc "À la une" sur la page d'accueil : 3 projets ou actualités, sous la carte de présentation (après le texte sur mobile).
 - Liste des projets classés par date, avec photo, résumé, statut (en cours ou terminé) et lien vers le dépôt GitHub.
 - Liste des actualités classées par date, avec photo, date affichée et résumé.
 - Page CV qui affiche le PDF.
@@ -93,6 +94,14 @@ Pour ajouter un projet ou une actualité à partir de l'archétype :
 hugo new content projets/AAAA-MM-JJ-titre.md
 hugo new content actualites/AAAA-MM-JJ-titre.md
 ```
+
+Le champ `pin` place un projet ou une actualité dans le bloc "À la une" :
+
+- `pin: 0` : l'élément n'est pas épinglé ;
+- `pin: 1`, `2`, `3`... : l'élément est épinglé, et 1 passe en premier ;
+- à numéro égal, le plus récent passe devant.
+
+S'il y a moins de 3 éléments épinglés, le bloc est complété par les plus récents.
 
 ## Déploiement
 

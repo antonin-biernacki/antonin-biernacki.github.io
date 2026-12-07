@@ -1,0 +1,64 @@
+{{/*
+    Description: Bloc « À la une » de la page d'accueil : 3 projets ou actualités.
+    Champ pin du front matter : 0 = pas épinglé ; 1, 2, 3... = épinglé, 1 en premier.
+    À numéro égal, le plus récent passe devant. S'il manque des éléments,
+    le bloc est complété par les plus récents parmi ceux qui ne sont pas épinglés.
+    CSS: static/assets/css/pages/home.css
+    Usage: Inclus dans layouts/index.html
+*/}}
+
+{{ $max := 3 }}
+{{ $pages := where site.RegularPages "Section" "in" (slice "projets" "actualites") }}
+{{ $epingles := where $pages "Params.pin" "gt" 0 }}
+{{ $autres := (where $pages "Params.pin" "le" 0).ByDate.Reverse }}
+{{ $sansPin := (where $pages "Params.pin" "eq" nil).ByDate.Reverse }}
+
+{{/* Numéros de pin utilisés, dans l'ordre croissant */}}
+{{ $numeros := slice }}
+{{ range $epingles }}
+    {{ $numeros = $numeros | append .Params.pin }}
+{{ end }}
+
+{{ $alaune := slice }}
+{{ range sort (uniq $numeros) }}
+    {{ $alaune = $alaune | append (where $epingles "Params.pin" "eq" .).ByDate.Reverse }}
+{{ end }}
+{{ $alaune = first $max $alaune }}
+
+{{ $manque := sub $max (len $alaune) }}
+{{ if gt $manque 0 }}
+    {{ $alaune = $alaune | append (first $manque ($autres | union $sansPin).ByDate.Reverse) }}
+{{ end }}
+
+{{ with $alaune }}
+<section class="home-featured" aria-labelledby="home-featured-title">
+    <h2 class="home-featured_title" id="home-featured-title">À la une</h2>
+
+    <ul class="home-featured_list">
+        {{ range . }}
+        {{ $estProjet := eq .Section "projets" }}
+        <li>
+            <a class="home-featured_item" href="{{ .RelPermalink }}">
+                {{ with .Params.photo }}
+                    <img class="home-featured_photo" src="{{ . | relURL }}" alt="">
+                {{ else }}
+                    <span class="home-featured_photo home-featured_photo--vide" aria-hidden="true"></span>
+                {{ end }}
+                <span class="home-featured_text">
+                    <span class="home-featured_type">{{ if $estProjet }}Projet{{ else }}Actualité{{ end }}</span>
+                    <span class="home-featured_name">{{ .Title }}</span>
+                    {{ with (cond $estProjet .Params.resume .Params.abstract) }}
+                        <span class="home-featured_resume">{{ . }}</span>
+                    {{ end }}
+                </span>
+            </a>
+        </li>
+        {{ end }}
+    </ul>
+
+    <p class="home-featured_links">
+        <a href="{{ "/projets/" | relURL }}">Tous les projets</a>
+        <a href="{{ "/actualites/" | relURL }}">Toutes les actualités</a>
+    </p>
+</section>
+{{ end }}

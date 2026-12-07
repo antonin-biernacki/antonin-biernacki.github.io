@@ -11,6 +11,8 @@ photo: "/assets/images/projets/square_packing.png"
 resume: "Évaluation et comparaison de solveurs généralistes open source pour concurrencer le solveur dédié du Square Packing Problem."
 # Lien vers le dépôt GitHub du projet (vide = pas de bouton)
 github: ""
+# Mise en avant dans le bloc « À la une » de l'accueil : 0 = non ; 1, 2, 3 = oui, 1 en premier (à égalité, le plus récent d'abord)
+pin: 0
 ---
 
 ## Description

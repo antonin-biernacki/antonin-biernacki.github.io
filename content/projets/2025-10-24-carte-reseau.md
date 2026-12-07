@@ -11,6 +11,8 @@ photo: "/assets/images/projets/carte_reseau.png"
 resume: "Conception sur KiCad d'une carte réseau puis code basé sur la bibliothèque LUFA."
 # Lien vers le dépôt GitHub du projet (vide = pas de bouton)
 github: "https://github.com/antonin-biernacki/carte_reseau"
+# Mise en avant dans le bloc « À la une » de l'accueil : 0 = non ; 1, 2, 3 = oui, 1 en premier (à égalité, le plus récent d'abord)
+pin: 0
 ---
 
 ## Description

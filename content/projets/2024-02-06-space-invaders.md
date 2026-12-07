@@ -11,6 +11,8 @@ photo: "/assets/images/projets/invader_monstre1_1.png"
 resume: "Développement d'un jeu Space Invaders en C."
 # Lien vers le dépôt GitHub du projet (vide = pas de bouton)
 github: "https://github.com/antonin-biernacki/space_invaders"
+# Mise en avant dans le bloc « À la une » de l'accueil : 0 = non ; 1, 2, 3 = oui, 1 en premier (à égalité, le plus récent d'abord)
+pin: 0
 ---
 
 ## Description

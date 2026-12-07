@@ -10,10 +10,17 @@
    Two-column wrapper: 1/3 carte de présentation, 2/3 présentation
 --------------------------------------------------------------------------- */
 
+/* Grille : carte puis « À la une » à gauche, présentation à droite sur toute la hauteur */
 .home-wrapper {
-    display: flex;
-    align-items: flex-start;
-    gap: 40px;
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "card main"
+        "featured main";
+    column-gap: 40px;
+    row-gap: 24px;
+    align-items: start;
     max-width: 1400px;
     margin: 0 auto;
     padding: 0 16px;
@@ -21,14 +28,17 @@
 }
 
 .home-card {
-    flex: 0 0 30%;
-    max-width: 30%;
+    grid-area: card;
     box-sizing: border-box;
 }
 
 .home-main {
-    flex: 1;
+    grid-area: main;
     min-width: 0;
+}
+
+.home-featured {
+    grid-area: featured;
 }
 
 
@@ -123,17 +133,138 @@
 
 
 /* ---------------------------------------------------------------------------
+   Bloc « À la une » (sous la carte)
+--------------------------------------------------------------------------- */
+
+.home-featured {
+    background-color: var(--pw-bg);
+    border: 1px solid var(--pw-border);
+    border-radius: 12px;
+    padding: 20px;
+    font-family: var(--pw-font);
+    box-shadow: 0 2px 8px rgba(12, 12, 79, 0.06);
+    box-sizing: border-box;
+}
+
+.home-featured_title {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--pw-primary);
+}
+
+.home-featured_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.home-featured_list li + li {
+    border-top: 1px solid var(--pw-border);
+}
+
+/* Un élément : vignette à gauche, texte à droite, tout est cliquable */
+.home-featured_item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    color: var(--pw-primary);
+    text-decoration: none !important;
+}
+
+.home-featured_photo {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+/* Carré gris quand aucune photo n'est renseignée */
+.home-featured_photo--vide {
+    background-color: var(--pw-border);
+}
+
+.home-featured_text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.home-featured_type {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pw-accent);
+}
+
+.home-featured_name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: color 0.15s ease;
+}
+
+.home-featured_item:hover .home-featured_name {
+    color: var(--pw-accent);
+}
+
+.home-featured_item:focus-visible {
+    outline: 2px solid var(--pw-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* Résumé limité à 2 lignes */
+.home-featured_resume {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    opacity: 0.75;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+.home-featured_links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin: 4px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--pw-border);
+}
+
+.home-featured_links a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--pw-primary);
+    text-decoration: none !important;
+}
+
+.home-featured_links a:hover { color: var(--pw-accent); }
+
+
+/* ---------------------------------------------------------------------------
    Responsive
 --------------------------------------------------------------------------- */
 
 @media (max-width: 768px) {
+    /* Une seule colonne : carte, présentation, puis « À la une » */
     .home-wrapper {
-        flex-direction: column;
-    }
-
-    .home-card {
-        flex: 1 1 auto;
-        max-width: 100%;
-        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas:
+            "card"
+            "main"
+            "featured";
     }
 }
