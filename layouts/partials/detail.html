@@ -1,0 +1,62 @@
+{{/*
+    Description: Page dédiée à un projet ou à une actualité :
+    lien de retour, en-tête (titre, statut, date), photo et résumé, contenu Markdown, lien de retour.
+    Seules différences entre les deux sections :
+      - projets : étiquette de statut, date « novembre 2026 », champ resume, bouton GitHub ;
+      - actualités : date « 8 novembre 2026 », champ abstract.
+    CSS: static/assets/css/single-page/detail.css
+    Usage: {{ partial "detail.html" . }} dans layouts/projets/single.html et layouts/actualites/single.html
+*/}}
+
+{{ $estProjet := eq .Section "projets" }}
+{{ $resume := cond $estProjet .Params.resume .Params.abstract }}
+{{ $github := cond $estProjet .Params.github "" }}
+
+<div id="primary" class="site-main detail">
+    {{ partial "back-link.html" (dict "page" . "position" "haut") }}
+
+    <article>
+        <header class="detail_header">
+            <div class="detail_header_top">
+                <h1 class="detail_title">{{ .Title }}</h1>
+                {{ if $estProjet }}
+                    {{ if eq .Params.statut "termine" }}
+                        <span class="projet_tag projet_tag--termine">Terminé</span>
+                    {{ else }}
+                        <span class="projet_tag projet_tag--en-cours">En cours</span>
+                    {{ end }}
+                    <time class="detail_date" datetime="{{ .Date.Format "2006-01" }}">{{ .Date | time.Format "January 2006" }}</time>
+                {{ else }}
+                    <time class="detail_date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+                {{ end }}
+            </div>
+
+            {{ if or .Params.photo $resume $github }}
+            <div class="detail_intro">
+                {{ with .Params.photo }}
+                    <div class="detail_picture">
+                        <img src="{{ . | relURL }}" alt="{{ $.Title }}">
+                    </div>
+                {{ end }}
+
+                {{ if or $resume $github }}
+                    <div class="detail_intro_text">
+                        {{ with $resume }}
+                            <p class="detail_resume">{{ . }}</p>
+                        {{ end }}
+                        {{ with $github }}
+                            <a class="detail_github" href="{{ . }}" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub<span class="visually-hidden"> (nouvel onglet)</span></a>
+                        {{ end }}
+                    </div>
+                {{ end }}
+            </div>
+            {{ end }}
+        </header>
+
+        <section class="detail_content prose">
+            {{ .Content }}
+        </section>
+    </article>
+
+    {{ partial "back-link.html" (dict "page" . "position" "bas") }}
+</div>

@@ -1,0 +1,44 @@
+{{/*
+    Description: Carte d'un projet ou d'une actualité, dans les pages de liste.
+    Photo à gauche ; titre, statut (projets), date, résumé et bouton à droite.
+    Seules différences entre les deux sections :
+      - projets : étiquette de statut, date « novembre 2026 », champ resume, bouton « Voir le projet » ;
+      - actualités : date « 8 novembre 2026 », champ abstract, bouton « Lire la suite ».
+    CSS: static/assets/css/pages/cards.css
+    Usage: {{ partial "card.html" . }} dans layouts/projets/list.html et layouts/actualites/list.html
+*/}}
+
+{{ $page := . }}
+{{ $estProjet := eq $page.Section "projets" }}
+<div class="card">
+    {{ with $page.Params.photo }}
+        <img class="card_photo" src="{{ . | relURL }}" alt="">
+    {{ else }}
+        <div class="card_photo card_photo--vide" aria-hidden="true"></div>
+    {{ end }}
+
+    <div class="card_content">
+        <div class="card_header">
+            <h2 class="card_title">{{ $page.Title }}</h2>
+            {{ if $estProjet }}
+                {{ if eq $page.Params.statut "termine" }}
+                    <span class="projet_tag projet_tag--termine">Terminé</span>
+                {{ else }}
+                    <span class="projet_tag projet_tag--en-cours">En cours</span>
+                {{ end }}
+                <time class="card_date" datetime="{{ $page.Date.Format "2006-01" }}">{{ $page.Date | time.Format "January 2006" }}</time>
+            {{ else }}
+                <time class="card_date" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date | time.Format ":date_long" }}</time>
+            {{ end }}
+        </div>
+
+        {{ with cond $estProjet $page.Params.resume $page.Params.abstract }}
+            <p class="card_resume">{{ . }}</p>
+        {{ end }}
+
+        <a href="{{ $page.RelPermalink }}" class="card_btn">
+            {{- if $estProjet }}Voir le projet{{ else }}Lire la suite{{ end -}}
+            <span class="visually-hidden"> : {{ $page.Title }}</span>
+        </a>
+    </div>
+</div>

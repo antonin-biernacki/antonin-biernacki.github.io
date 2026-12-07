@@ -1,11 +1,12 @@
 /**
- * Stylesheet: page dédiée à un projet
- * Usage: layouts/projets/single.html
+ * Stylesheet: page dédiée à un projet ou à une actualité
+ * Usage: layouts/partials/detail.html
  * Variables: static/assets/css/variables.css
- * Les styles de l'étiquette de statut (.projet_tag) sont dans pages/projets.css, repris ici.
+ * L'étiquette de statut (.projet_tag) est dans components/base.css,
+ * la typographie du contenu Markdown dans .prose (components/base.css).
  */
 
-.single_projet_container {
+.detail {
     max-width: 860px;
     margin: 16px auto 48px;
     padding: 0 16px;
@@ -13,14 +14,8 @@
     font-family: var(--pw-font);
 }
 
-.single_projet_article {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-}
-
-/* En-tête : titre + statut, puis photo à gauche et résumé à droite */
-.single_projet_header {
+/* En-tête : titre, statut et date, puis photo à gauche et résumé à droite */
+.detail_header {
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -30,7 +25,7 @@
     margin-bottom: 28px;
 }
 
-.single_projet_header_top {
+.detail_header_top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -39,9 +34,8 @@
     border-bottom: 1px solid var(--pw-border);
 }
 
-.single_projet_title {
+.detail_title {
     margin: 0;
-    font-family: var(--pw-font);
     font-size: 2.3rem;
     font-weight: 700;
     line-height: 1.2;
@@ -49,9 +43,13 @@
     word-break: break-word;
 }
 
-/* Mois et année du projet, à droite de l'en-tête */
-.single_projet_date {
-    margin-left: auto;
+/* Étiquette de statut un peu plus grande que sur les cartes */
+.detail_header_top .projet_tag {
+    font-size: 0.8rem;
+}
+
+/* Date, à la suite du titre et du statut */
+.detail_date {
     font-size: 0.9rem;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -59,28 +57,7 @@
     white-space: nowrap;
 }
 
-/* Étiquette de statut */
-.projet_tag {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 999px;
-    border: 1px solid currentColor;
-    font-family: var(--pw-font);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-}
-
-.projet_tag--en-cours {
-    color: var(--pw-accent);
-}
-
-.projet_tag--termine {
-    color: var(--pw-success);
-}
-
-.single_projet_intro_block {
+.detail_intro {
     display: grid;
     grid-template-columns: 140px 1fr;
     gap: 24px;
@@ -88,11 +65,11 @@
 }
 
 /* Sans photo, le résumé prend toute la largeur */
-.single_projet_intro_block:not(:has(.single_projet_picture)) {
+.detail_intro:not(:has(.detail_picture)) {
     grid-template-columns: 1fr;
 }
 
-.single_projet_picture {
+.detail_picture {
     width: 100%;
     border-radius: 8px;
     overflow: hidden;
@@ -100,74 +77,69 @@
 }
 
 /* Photo carrée, recadrée automatiquement */
-.single_projet_picture img {
+.detail_picture img {
     width: 100%;
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
 }
 
-.single_projet_resume {
+/* Résumé et bouton GitHub, empilés à droite de la photo */
+.detail_intro_text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail_resume {
     margin: 0;
     font-size: 0.95rem;
     line-height: 1.65;
     color: var(--pw-text-secondary);
 }
 
-/* Résumé + bouton GitHub, empilés à droite de la photo */
-.single_projet_intro_text {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-/* Bouton GitHub (même style que .projet_btn des cartes) */
-.single_projet_github {
+/* Bouton GitHub (même style que .card_btn des cartes) */
+.detail_github {
     align-self: flex-start;
     padding: 6px 14px;
     border: 1px solid var(--pw-primary);
     border-radius: 8px;
     background-color: transparent;
     color: var(--pw-primary);
-    font-family: var(--pw-font);
     font-size: 0.85rem;
     font-weight: 600;
     text-decoration: none !important;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.single_projet_github:hover {
+.detail_github:hover {
     background-color: var(--pw-accent);
     border-color: var(--pw-accent);
     color: var(--pw-on-accent);
 }
 
-
-/* Contenu Markdown (la typographie vient de .prose dans base.css) */
-.single_projet_content {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+/* Contenu Markdown, séparé de l'en-tête par un filet */
+.detail_content {
     padding-top: 28px;
     border-top: 2px solid var(--pw-primary);
 }
 
 @media (max-width: 680px) {
-    .single_projet_container {
+    .detail {
         padding: 0 12px;
         margin: 8px auto 32px;
     }
 
-    .single_projet_header {
+    .detail_header {
         padding: 24px 20px;
-        margin-bottom: 28px;
     }
 
-    .single_projet_title {
+    .detail_title {
         font-size: 1.75rem;
     }
 
-    .single_projet_intro_block {
+    /* Photo plus petite, toujours à gauche du résumé */
+    .detail_intro {
         grid-template-columns: 96px 1fr;
         gap: 16px;
     }

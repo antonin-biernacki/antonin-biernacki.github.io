@@ -1,4 +1,4 @@
 ---
 title: Actualités
-css: news.css
+css: cards.css
 ---

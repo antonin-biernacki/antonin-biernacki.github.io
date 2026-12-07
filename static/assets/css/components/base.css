@@ -82,6 +82,31 @@ main:focus {
 
 
 /* ---------------------------------------------------------------------------
+   Étiquette de statut des projets (cartes et page dédiée)
+--------------------------------------------------------------------------- */
+
+.projet_tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    font-family: var(--pw-font);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.projet_tag--en-cours {
+    color: var(--pw-accent);
+}
+
+.projet_tag--termine {
+    color: var(--pw-success);
+}
+
+
+/* ---------------------------------------------------------------------------
    Lien de retour vers la liste (layouts/partials/back-link.html)
 --------------------------------------------------------------------------- */
 

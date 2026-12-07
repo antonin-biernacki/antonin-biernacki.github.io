@@ -1,46 +1,13 @@
 {{/*
-    Description: Page dédiée à une actualité : titre, date, photo, résumé, puis contenu Markdown.
-    Même disposition que la page d'un projet (layouts/projets/single.html).
-    CSS: static/assets/css/single-page/single-news.css
-                          /components/base.css
-    Usage: Utilisé par toutes les pages de la section actualites
+    Description: Page dédiée d'une actualité. Le contenu est commun aux projets et aux actualités.
+    Gabarit: layouts/partials/detail.html
+    CSS: static/assets/css/single-page/detail.css
 */}}
 
 {{ define "head-extra" }}
-    <link rel="stylesheet" href="{{ "assets/css/single-page/single-news.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "assets/css/single-page/detail.css" | relURL }}">
 {{ end }}
 
 {{ define "main" }}
-<div id="primary" class="site-main single_news_container">
-    {{ partial "back-link.html" (dict "page" . "position" "haut") }}
-
-    <article class="single_news_article">
-
-        <header class="single_news_header">
-            <div class="single_news_header_top">
-                <h1 class="single_news_title">{{ .Title }}</h1>
-                <time class="single_news_date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
-            </div>
-
-            <div class="single_news_intro_block">
-                {{ with .Params.photo }}
-                    <div class="single_news_picture">
-                        <img src="{{ . | relURL }}" alt="{{ $.Title }}">
-                    </div>
-                {{ end }}
-
-                {{ with .Params.abstract }}
-                    <p class="single_news_abstract_text">{{ . }}</p>
-                {{ end }}
-            </div>
-        </header>
-
-        <section class="single_news_content entry-content prose">
-            {{ .Content }}
-        </section>
-
-    </article>
-
-    {{ partial "back-link.html" (dict "page" . "position" "bas") }}
-</div>
+    {{ partial "detail.html" . }}
 {{ end }}

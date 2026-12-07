@@ -1,6 +1,6 @@
 {{/*
     Description: Liste de tous les projets (un seul ensemble, classés par date décroissante).
-    CSS: static/assets/css/pages/projets.css
+    CSS: static/assets/css/pages/cards.css
                           /components/base.css
     Usage: Utilisé par content/projets/_index.md
 */}}
@@ -15,12 +15,12 @@
     {{ $projets := .Pages.ByDate.Reverse }}
 
     {{ if gt (len $projets) 0 }}
-        <div class="projet_grid">
+        <div class="card-grid">
             {{ range $projets }}
-                {{ partial "projet-card.html" . }}
+                {{ partial "card.html" . }}
             {{ end }}
         </div>
     {{ else }}
-        <p class="no_projet">Aucun projet à afficher pour le moment.</p>
+        <p class="card-grid_vide">Aucun projet à afficher pour le moment.</p>
     {{ end }}
 {{ end }}

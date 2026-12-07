@@ -1,8 +1,8 @@
 {{/*
-    Description: News list layout. Displays the grid of all news.
-    CSS: static/assets/css/pages/news.css
+    Description: Liste de toutes les actualités (classées par date décroissante).
+    CSS: static/assets/css/pages/cards.css
                           /components/base.css
-    Usage: Used by content/news/_index.md
+    Usage: Utilisé par content/actualites/_index.md
 */}}
 
 {{ define "head-extra" }}{{ end }}
@@ -15,12 +15,12 @@
     {{ $newsPosts := .Pages.ByDate.Reverse }}
 
     {{ if gt (len $newsPosts) 0 }}
-        <div class="news_grid">
+        <div class="card-grid">
             {{ range $newsPosts }}
-                {{ partial "news-card.html" . }}
+                {{ partial "card.html" . }}
             {{ end }}
         </div>
     {{ else }}
-        <p class="no_news">Aucune actualité pour le moment.</p>
+        <p class="card-grid_vide">Aucune actualité pour le moment.</p>
     {{ end }}
 {{ end }}
