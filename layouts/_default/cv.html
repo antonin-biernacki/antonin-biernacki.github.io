@@ -1,5 +1,6 @@
 {{/*
     Description: Affichage du CV dans la page avec PDF.js.
+    PDF.js est hébergé dans le dépôt (static/assets/js/vendor/pdfjs/), sans service externe.
     Le PDF est rendu en images dans la page : il s'affiche sur tous les appareils,
     y compris ceux qui n'ont pas de lecteur PDF intégré (Chrome Android par exemple)
     et qui téléchargeraient le fichier au lieu de l'ouvrir.
@@ -20,7 +21,7 @@
     <p class="cv-message">Chargement du CV…</p>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="{{ "assets/js/vendor/pdfjs/pdf.min.js" | relURL }}"></script>
 <script>
 (function () {
     var viewer = document.getElementById('cv-viewer');
@@ -31,8 +32,7 @@
     }
 
     if (!window.pdfjsLib) { fallback(); return; }
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '{{ "assets/js/vendor/pdfjs/pdf.worker.min.js" | relURL }}';
 
     var pdfDoc = null;
 

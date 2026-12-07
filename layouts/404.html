@@ -1,18 +1,20 @@
 {{/*
-    Description: Layout of the 404 page
-    CSS: static/assets/css/components/base.css
-    Usage: Automatically used by Hugo when a page is not found
+    Description: Page 404, affichée par GitHub Pages quand une adresse n'existe pas.
+    CSS: static/assets/css/components/base.css (.page404)
+    Usage: Utilisée automatiquement par Hugo
 */}}
 
 {{ define "head-extra" }}{{ end }}
 
 {{ define "main" }}
-    <div class="prose">
-        <div class="page404">
-            <h1>404</h1>
+<div class="page404">
+    <p class="page404_code" aria-hidden="true">404</p>
+    <h1 class="page404_title">Page introuvable</h1>
+    <p class="page404_text">La page demandée n'existe pas ou a été déplacée.</p>
 
-            <p><strong>Page introuvable :(</strong></p>
-            <p>La page demandée n'existe pas.</p>
-        </div>
-    </div>
+    <p class="page404_links">
+        <a class="page404_btn page404_btn--plein" href="{{ "/" | relURL }}">Retour à l'accueil</a>
+        <a class="page404_btn" href="{{ "/projets/" | relURL }}">Voir les projets</a>
+    </p>
+</div>
 {{ end }}

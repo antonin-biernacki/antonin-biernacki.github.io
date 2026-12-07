@@ -10,6 +10,9 @@ title = "Antonin Biernacki"
 
 disableKinds = ["taxonomy", "term"]
 
+# Génère /robots.txt à partir de layouts/robots.txt
+enableRobotsTXT = true
+
 [params]
   description = "Antonin Biernacki, élève ingénieur en systèmes embarqués, IoT et cybersécurité à Polytech Lille."
   linkedin = "https://www.linkedin.com/in/antonin-biernacki"

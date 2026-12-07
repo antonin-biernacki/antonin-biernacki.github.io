@@ -34,14 +34,15 @@ Il contient trois sections, plus la page du CV :
 - Liste des projets classés par date, avec photo, résumé, statut (en cours ou terminé) et lien vers le dépôt GitHub.
 - Liste des actualités classées par date, avec photo, date affichée et résumé.
 - Lien de retour vers la liste ("Tous les projets" ou "Toutes les actualités") en haut et en bas de chaque page de projet et d'actualité.
-- Page CV qui affiche le PDF.
+- Page CV qui affiche le PDF avec PDF.js, hébergé dans le dépôt sans service externe.
 - Liens externes et PDF ouverts dans un nouvel onglet.
 - Image liée dans un texte Markdown ouverte en grand sur la page, avec le texte du lien en légende. Fermeture par le bouton, Échap ou un clic à côté.
 - Adresse e-mail absente du HTML en clair.
 - Thème sombre appliqué automatiquement quand le navigateur ou le système est réglé en sombre.
 - Accessibilité : contraste du texte d'au moins 4,5:1 (WCAG AA) dans les deux thèmes, navigation au clavier avec contour de focus visible et lien "Aller au contenu", menu mobile fermé par Échap, textes pour les lecteurs d'écran, animations coupées quand le système demande de les réduire.
 - Flux RSS sur la page d'accueil.
-- Page 404.
+- Page 404 avec des liens vers l'accueil et les projets.
+- Aperçu soigné quand un lien du site est partagé (LinkedIn, messageries) : titre, résumé et photo de la page, ou photo de profil par défaut.
 
 ## Points techniques
 
@@ -49,6 +50,9 @@ Il contient trois sections, plus la page du CV :
 - Rendu personnalisé des liens Markdown (`layouts/_default/_markup/render-link.html`). Un lien vers une image du site reçoit l'attribut `data-lightbox`, et `static/assets/js/lightbox.js` l'ouvre dans un élément `<dialog>`. Ce script n'est chargé que sur les pages qui ont un tel lien.
 - Adresse e-mail fournie au build par une variable d'environnement, encodée en base64 dans le HTML, puis reconstruite en JavaScript (`static/assets/js/email.js`).
 - Archétypes pour créer un projet ou une actualité avec les bons champs.
+- Balises Open Graph dans `baseof.html`. Les images SVG, refusées par les réseaux sociaux, sont remplacées par la photo de profil.
+- PDF.js 3.11.174 copié depuis le paquet npm `pdfjs-dist` dans `static/assets/js/vendor/pdfjs/`, avec sa licence Apache 2.0.
+- Référencement : `robots.txt` généré par Hugo avec l'adresse du sitemap, et données structurées schema.org (`Person`) sur l'accueil, sans l'adresse e-mail.
 - CSS sans framework, avec les couleurs, les ombres et la police dans un fichier de variables. La palette sombre y est définie dans un bloc `prefers-color-scheme: dark`. Une nouvelle couleur de texte doit garder un contraste d'au moins 4,5:1 avec le fond.
 - Classe `visually-hidden` (`base.css`) pour les textes lus par les lecteurs d'écran mais invisibles à l'écran.
 - Déploiement par GitHub Actions : le build échoue si un lien interne ou une ancre est cassé. Dependabot propose les mises à jour des actions.

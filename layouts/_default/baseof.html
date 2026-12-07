@@ -10,9 +10,15 @@
     Usage: Utilisé par toutes les pages
 */}}
 
-{{ $metaDescription := .Params.description | default .Params.resume | default site.Params.description }}
+{{ $metaDescription := .Params.description | default .Params.resume | default .Params.abstract | default site.Params.description }}
 {{ $ogTitle := .Title | default site.Title }}
-{{ $ogImage := .Params.og_image | default "/assets/images/logos/navbar_logo.png" }}
+{{/* Image de l'aperçu de partage : og_image, sinon la photo de la page, sinon la photo de profil.
+     Les SVG ne sont pas acceptés par les réseaux sociaux : photo de profil à la place. */}}
+{{ $ogImage := "/assets/images/photo.png" }}
+{{ with .Params.og_image | default .Params.photo }}
+    {{ if ne (lower (path.Ext .)) ".svg" }}{{ $ogImage = . }}{{ end }}
+{{ end }}
+{{ $ogType := cond (in (slice "projets" "actualites") .Section | and .IsPage) "article" "website" }}
 
 <html lang="fr">
 
@@ -28,6 +34,37 @@
         <meta name="description" content="{{ $metaDescription | plainify | truncate 160 }}">
         <link rel="canonical" href="{{ .Permalink }}">
         {{ with site.Params.linkedin }}<link rel="me" href="{{ . }}">{{ end }}
+
+        {{/* Aperçu quand le lien est partagé (LinkedIn, messageries, réseaux sociaux) */}}
+        <meta property="og:type" content="{{ $ogType }}">
+        <meta property="og:site_name" content="{{ site.Title }}">
+        <meta property="og:locale" content="fr_FR">
+        <meta property="og:title" content="{{ $ogTitle }}">
+        <meta property="og:description" content="{{ $metaDescription | plainify | truncate 200 }}">
+        <meta property="og:url" content="{{ .Permalink }}">
+        <meta property="og:image" content="{{ $ogImage | absURL }}">
+        <meta property="og:image:alt" content="{{ $ogTitle }}">
+        <meta name="twitter:card" content="summary">
+
+        {{/* Données structurées (schema.org) sur l'accueil : qui est l'auteur du site.
+             L'adresse e-mail n'y figure pas, comme dans le reste du HTML. */}}
+        {{ if .IsHome }}
+            {{ $profils := slice }}
+            {{ with .Params.github }}{{ $profils = $profils | append . }}{{ end }}
+            {{ with .Params.linkedin }}{{ $profils = $profils | append . }}{{ end }}
+            {{ $personne := dict
+                "@context" "https://schema.org"
+                "@type" "Person"
+                "name" (.Params.name | default site.Title)
+                "url" site.BaseURL
+                "description" site.Params.description
+                "sameAs" $profils
+            }}
+            {{ with .Params.photo }}{{ $personne = merge $personne (dict "image" (. | absURL)) }}{{ end }}
+            {{/* Établissement : la partie du champ institution avant la première virgule */}}
+            {{ with .Params.institution }}{{ $personne = merge $personne (dict "affiliation" (dict "@type" "EducationalOrganization" "name" (index (split . ",") 0 | strings.TrimSpace))) }}{{ end }}
+            <script type="application/ld+json">{{ $personne | jsonify | safeJS }}</script>
+        {{ end }}
 
         <link rel="stylesheet" href="{{ "assets/css/variables.css" | relURL }}">
         <link rel="stylesheet" href="{{ "assets/css/components/base.css" | relURL }}">
