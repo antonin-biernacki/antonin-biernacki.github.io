@@ -105,8 +105,7 @@
     margin: 0;
     font-size: 0.95rem;
     line-height: 1.65;
-    color: var(--pw-primary);
-    opacity: 0.8;
+    color: var(--pw-text-secondary);
 }
 
 .single_news_intro_block:not(:has(.single_news_picture)) {

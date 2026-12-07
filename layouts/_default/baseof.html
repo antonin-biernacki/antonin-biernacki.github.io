@@ -45,8 +45,9 @@
     </head>
 
     <body>
+        <a class="skip-link" href="#contenu">Aller au contenu</a>
         {{ partial "navbar.html" . }}
-        <main class="content-wrapper">
+        <main class="content-wrapper" id="contenu" tabindex="-1">
             {{ block "main" . }}{{ end }}
         </main>
         {{ partial "footer.html" . }}

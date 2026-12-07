@@ -22,6 +22,42 @@ html, body {
 
 
 /* ---------------------------------------------------------------------------
+   Accessibilité : focus clavier et lien d'évitement
+--------------------------------------------------------------------------- */
+
+/* Contour visible sur tout élément atteint au clavier (pas au clic de souris). */
+:focus-visible {
+    outline: 2px solid var(--pw-accent);
+    outline-offset: 2px;
+}
+
+/* Le contenu principal reçoit le focus via le lien d'évitement : pas de contour autour. */
+main:focus {
+    outline: none;
+}
+
+/* Lien « Aller au contenu » : caché hors de l'écran, visible quand il reçoit le focus. */
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1000;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background-color: var(--pw-primary);
+    color: var(--pw-on-primary);
+    font-family: var(--pw-font);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+
+/* ---------------------------------------------------------------------------
    Page layout
 --------------------------------------------------------------------------- */
 

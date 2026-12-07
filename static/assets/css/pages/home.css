@@ -57,7 +57,7 @@
     border-radius: 12px;
     padding: 28px 20px;
     font-family: var(--pw-font);
-    box-shadow: 0 2px 8px rgba(12, 12, 79, 0.06);
+    box-shadow: var(--pw-shadow);
 }
 
 .home-card_photo {
@@ -79,15 +79,13 @@
 .home-card_position{
     margin: 0;
     font-size: 0.9rem;
-    color: var(--pw-primary);
-    opacity: 0.75;
+    color: var(--pw-text-secondary);
 }
 
 .home-card_institution {
     margin: 0;
     font-size: 0.9rem;
     color: var(--pw-accent);
-    opacity: 0.75;
 }
 
 /* "Download CV" button */
@@ -142,7 +140,7 @@
     border-radius: 12px;
     padding: 20px;
     font-family: var(--pw-font);
-    box-shadow: 0 2px 8px rgba(12, 12, 79, 0.06);
+    box-shadow: var(--pw-shadow);
     box-sizing: border-box;
 }
 
@@ -215,9 +213,8 @@
     color: var(--pw-accent);
 }
 
+/* Contour de focus arrondi (le style du contour est dans base.css) */
 .home-featured_item:focus-visible {
-    outline: 2px solid var(--pw-accent);
-    outline-offset: 2px;
     border-radius: 6px;
 }
 
@@ -225,7 +222,7 @@
 .home-featured_resume {
     font-size: 0.82rem;
     line-height: 1.5;
-    opacity: 0.75;
+    color: var(--pw-text-secondary);
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
