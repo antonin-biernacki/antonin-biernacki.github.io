@@ -80,28 +80,6 @@
     opacity: 0.75;
 }
 
-.home-card_email {
-    font-size: 0.85rem;
-    font-family: var(--pw-font);
-    font-weight: 600;
-    color: var(--pw-primary);
-    text-decoration: none;
-    word-break: break-word;
-    transition: color 0.15s ease;
-}
-
-.home-card_email:hover {
-    color: var(--pw-accent);
-    text-decoration: underline;
-}
-
-.home-card_email:focus-visible {
-    outline: 2px solid var(--pw-accent);
-    outline-offset: 2px;
-}
-
-.home-card_email:hover { text-decoration: underline !important; }
-
 /* "Download CV" button */
 .home-card_cv {
     margin-top: 6px;
