@@ -352,7 +352,8 @@ body {
     margin: 2rem 0;
 }
 
-.prose img {
+.prose img,
+.prose video {
     max-width: 70%;
     height: auto;
     border-radius: 8px;
