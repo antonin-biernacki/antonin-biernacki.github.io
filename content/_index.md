@@ -34,15 +34,15 @@ Je suis né à Besançon en 2004 et je suis aujourd'hui en dernière année à P
 
 Mon parcours scolaire et professionnel est résumé dans [mon CV](/cv/). Pour avoir une idée de ce que j'aime faire, voici trois de mes projets :
 
-- [Un ordonnanceur minimal en C]({{< relref "projets/2025-10-30-ordonnanceur.md" >}}), réalisé en binôme : une dizaine de tâches tournent en parallèle sur un ATmega328P qui n'a que 2 Ko de RAM.
-- [Un CTF de rétroingénierie]({{< relref "projets/2026-03-11-reverse.md" >}}) : des binaires obfusqués à décortiquer, et pour finir un vrai ransomware dont j'ai pu retrouver la clé de chiffrement.
-- [Une planche à dessin]({{< relref "projets/2026-07-25-planche-dessin.md" >}}), conçue et fabriquée pendant l'été parce que dessiner me donnait mal au dos.
+- [Un ordonnanceur minimal en C]({{< relref "projets/2025-10-30-ordonnanceur.md" >}}) : une dizaine de tâches tournent en parallèle sur un ATmega328P qui n'a que 2 Ko de RAM.
+- [TuxDrop]({{< relref "projets/2026-11-29-tuxdrop.md" >}}) : intègre à GNOME un moyen d'envoyer des fichiers qui est compatible avec AirDrop.
+- [Une planche à dessin]({{< relref "projets/2026-07-25-planche-dessin.md" >}}) : conçue et fabriquée pendant l'été parce que dessiner me donnait mal au dos.
 
 Les autres sont sur [la page des projets](/projets/).
 
-J'essaie aujourd'hui d'utiliser de plus en plus de logiciels open source. J'ai notamment installé Fedora sur mon ordinateur personnel pour ne plus dépendre d'un système d'exploitation intrusif, et je fais de même, petit à petit, avec les autres logiciels que j'utilise.
+J'essaie aujourd'hui d'utiliser de plus en plus de logiciels open source. J'utilise notamment Fedora sur mon ordinateur personnel pour ne plus dépendre d'un système d'exploitation intrusif, et je fais de même, petit à petit, avec les autres logiciels que j'utilise.
 
-Concernant l'IA, je trouve que c'est un outil pertinent et très utile, et je n'hésite donc pas à l'utiliser. J'essaie cependant de le faire de façon responsable et réfléchie, en définissant précisément ce que je souhaite et en cherchant à comprendre ce qui est produit, afin de mesurer les limites du résultat qui m'est renvoyé.
+Concernant l'IA, j'utilise Claude Code afin d'apprendre à maîtriser de nouveaux logiciels et langages. Cela me permet de faire des projets plus grands et plus qualitatifs. Je trouve que c'est un outil tout à fait pertinent, que j'apprends à mieux exploiter en l'utilisant au quotidien.
 
 Au-delà de mes études, je suis curieux et manuel. J'aime découvrir et apprendre, y compris dans mes loisirs :
 - **Dessin :** je pratique le croquis au crayon graphite (paysages, natures mortes, monuments). Ma plus belle réalisation, à mes yeux, est le croquis de la [cathédrale Notre-Dame de Laon](/assets/images/cathedrale_laon.jpg).
