@@ -25,4 +25,4 @@ Je suis parti d'une plaque de contreplaqué en okoumé que j'ai découpée. J'ai
 
 Ce projet m'a vraiment plu car il m'a permis de découvrir la menuiserie, qui m'intéresse énormément, et je pense refaire de nouveaux projets de ce type selon mes besoins/envies. En attendant, cette planche m'est bien utile pour mes créations.
 
-![Croquis au crayon dans un carnet à spirale](/assets/images/projets/planche-dessin-croquis.jpg)
+![Croquis au crayon d'une barque au pied de rochers, avec un arbre et des oiseaux](/assets/images/projets/planche-dessin-croquis.jpg)
