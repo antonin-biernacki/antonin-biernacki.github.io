@@ -578,4 +578,22 @@ body {
         max-width: 100%;
         margin: 0 auto 1rem auto;
     }
+
+    /* Graphes lisibles sur petit écran */
+    .prose img,
+    .prose video {
+        max-width: 100%;
+    }
+
+    /* Tableau resserré, défilement horizontal s'il reste trop large */
+    .prose table {
+        display: block;
+        overflow-x: auto;
+        font-size: 0.78rem;
+    }
+
+    .prose th,
+    .prose td {
+        padding: 6px 8px;
+    }
 }
