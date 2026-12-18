@@ -31,4 +31,4 @@ Ce projet est un travail d'étude personnel, fait pour l'interopérabilité entr
 
 Le détail des essais, les correctifs et le script sont sur [GitHub](https://github.com/antonin-biernacki/awdl-linux-poc).
 
-La suite de ce projet est [TuxDrop](/projets/tuxdrop-partage-de-fichiers-compatible-airdrop-pour-gnome/), qui permet de faire ces échanges depuis le bureau GNOME, sans passer par le terminal.
+La suite de ce projet est [TuxDrop](/projets/tuxdrop/), qui permet de faire ces échanges depuis le bureau GNOME, sans passer par le terminal.
